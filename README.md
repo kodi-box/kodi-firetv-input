@@ -10,56 +10,33 @@ Bring the **exact Fire TV native input experience** into Kodi automatically when
 
 ---
 
-## Architecture
+## Quick Install on Fire TV
 
-1. **`service.firetv.input/` (Kodi Service Addon)**
-   - Detects when Kodi's virtual keyboard opens.
-   - Hosts a local HTTP server (default port `8765`) for the QR phone keyboard UI and helper callback.
-   - Launches the Fire TV Android helper (`com.kodi.firetvinput`) via `StartAndroidActivity` with a `kodiinput://open?...` URI.
-   - Includes a **QR-Only fallback mode** (no APK required) that renders a crisp QR code directly inside Kodi.
+### Step 1: Install the Kodi Addon (Public Kodi-Box Repository)
+1. Open **Kodi → Settings → File Manager → Add Source**
+2. Enter **`https://kodi-box.github.io/`** and name it `kodi-box`
+3. Go to **Add-ons → Install from zip file** → select `kodi-box` → install **`repository.kodibox-1.0.0.zip`**
+4. Go to **Install from repository → Kodi-Box Repository → Services** → install **Fire TV Native Input & QR Keyboard**
 
-2. **`android-helper/` (Tiny Fire TV Helper APK)**
-   - Zero-dependency Kotlin + Android SDK app (`minSdk 22`, Fire OS 5/6/7/8 compatible).
-   - Translucent dark Fire TV overlay with a native `EditText`, remote-focused action buttons, and a pure-Kotlin QR code side panel.
-   - Polls Kodi's `/status` endpoint on `127.0.0.1` so submitting from your phone via QR code closes the TV overlay automatically.
+### Step 2: Install the Fire TV Native Helper APK
+Kodi only renders an OpenGL keyboard, so this tiny helper APK gives Kodi access to Fire TV's native Android keyboard and Alexa voice dictation.
 
----
-
-## Installation
-
-### Step 1: Install the Kodi Addon
-1. Build (or use the pre-built) ZIP:
-   ```bash
-   python3 build_kodi_zip.py
+#### Option A — Fire TV "Downloader" App (No PC Required)
+1. On Fire TV: **Settings → My Fire TV → Developer Options → Install unknown apps** → enable **Downloader**
+2. Open **Downloader** and enter:
    ```
-   This creates `dist/service.firetv.input-1.0.0.zip`.
-2. Copy `dist/service.firetv.input-1.0.0.zip` to your Fire TV (e.g., via ADB):
-   ```bash
-   adb connect <FIRETV_IP>:5555
-   adb push dist/service.firetv.input-1.0.0.zip /sdcard/Download/
+   https://github.com/kodi-box/kodi-firetv-input/releases/download/v1.0.0/firetv-kodi-input-helper-v1.0.0.apk
    ```
-3. In Kodi: **Settings → Add-ons → Install from zip file** → select `/sdcard/Download/service.firetv.input-1.0.0.zip`.
+3. Select **Go** → **Install** → **Done** *(you don't need to open the helper app — Kodi launches it automatically whenever a search box opens)*
 
-> **Note:** Even before installing the Android Helper APK, you can switch the addon setting **Input Mode** to **QR Code Overlay Only** to use phone typing/voice via QR code immediately.
-
-### Step 2: Build & Sideload the Fire TV Android Helper APK
-For the full native Fire TV keyboard + Alexa voice dictation + remote key experience:
-
-**Option A — Build locally (requires Android SDK + Gradle):**
-```bash
-cd android-helper
-gradle assembleDebug
-```
-The APK will be at `android-helper/app/build/outputs/apk/debug/app-debug.apk`.
-
-**Option B — Build via GitHub Actions (no local Android Studio needed):**
-Push this folder to a GitHub repo and run the **Build Fire TV Helper APK** workflow (`.github/workflows/build-apk.yml`), then download the `firetv-kodi-input-helper-apk` artifact.
-
-**Install on Fire TV via ADB:**
+#### Option B — ADB from Mac / Windows / Linux
 ```bash
 adb connect <FIRETV_IP>:5555
-adb install -r android-helper/app/build/outputs/apk/debug/app-debug.apk
+curl -LO https://github.com/kodi-box/kodi-firetv-input/releases/download/v1.0.0/firetv-kodi-input-helper-v1.0.0.apk
+adb install -r firetv-kodi-input-helper-v1.0.0.apk
 ```
+
+> **Optional (No APK):** In Kodi addon settings, switch **Input Mode** to **QR Code Overlay Only** to type/speak from your phone without sideloading the APK.
 
 ---
 
@@ -70,3 +47,9 @@ Open **Settings → Add-ons → My add-ons → Services → Fire TV Native Input
 - **Show QR code inside Fire TV Native Helper** (default: On)
 - **Close Kodi keyboard when Back is pressed** (default: On)
 - **Local Web Server Port** (default: `8765`)
+
+---
+
+## Building from Source
+- **Kodi Addon ZIP:** `python3 build_kodi_zip.py`
+- **Fire TV Helper APK:** `cd android-helper && gradle assembleDebug` (or trigger `.github/workflows/build-apk.yml` in GitHub Actions)
