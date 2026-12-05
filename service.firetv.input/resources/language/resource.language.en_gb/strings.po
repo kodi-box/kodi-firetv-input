@@ -1,0 +1,60 @@
+# Kodi Media Center language file
+# Addon Name: Fire TV Native Input & QR Keyboard
+# Addon id: service.firetv.input
+
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Input Behavior"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Network & Timing"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Enable automatic keyboard interception"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Input Mode"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Fire TV Native Helper + QR Code (Recommended)"
+msgstr ""
+
+msgctxt "#30013"
+msgid "QR Code Overlay Only (No APK Required)"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Show QR code inside Fire TV Native Helper"
+msgstr ""
+
+msgctxt "#30015"
+msgid "Close Kodi keyboard when Back is pressed"
+msgstr ""
+
+msgctxt "#30020"
+msgid "Local Web Server Port"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Trigger Delay (ms)"
+msgstr ""
+
+msgctxt "#30022"
+msgid "Cooldown After Submit/Cancel (seconds)"
+msgstr ""
+
+msgctxt "#30023"
+msgid "Android Helper Package ID"
+msgstr ""

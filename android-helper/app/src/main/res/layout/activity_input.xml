@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingLeft="40dp"
+    android:paddingRight="40dp"
+    android:paddingTop="28dp"
+    android:paddingBottom="28dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:background="@drawable/bg_panel"
+        android:orientation="horizontal"
+        android:padding="24dp">
+
+        <!-- Left side: Native Fire TV EditText + remote-friendly action buttons -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingRight="20dp">
+
+            <TextView
+                android:id="@+id/tvHeading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/default_heading"
+                android:textColor="#FFFF9900"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <EditText
+                android:id="@+id/etInput"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_input"
+                android:hint="@string/input_hint"
+                android:textColor="#FFFFFFFF"
+                android:textColorHint="#FF8896AB"
+                android:textSize="20sp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:singleLine="true"
+                android:inputType="text|textCapSentences"
+                android:imeOptions="actionSearch|flagNoExtractUi"
+                android:focusable="true"
+                android:focusableInTouchMode="true" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/voice_hint"
+                android:textColor="#FF9AA7BD"
+                android:textSize="13sp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="16dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnSubmit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_button"
+                    android:text="@string/btn_submit"
+                    android:textColor="#FFFFFFFF"
+                    android:textStyle="bold"
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp"
+                    android:layout_marginRight="12dp"
+                    android:focusable="true" />
+
+                <Button
+                    android:id="@+id/btnClear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_button"
+                    android:text="@string/btn_clear"
+                    android:textColor="#FFFFFFFF"
+                    android:paddingLeft="18dp"
+                    android:paddingRight="18dp"
+                    android:layout_marginRight="12dp"
+                    android:focusable="true" />
+
+                <Button
+                    android:id="@+id/btnCancel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_button"
+                    android:text="@string/btn_cancel"
+                    android:textColor="#FFFFFFFF"
+                    android:paddingLeft="18dp"
+                    android:paddingRight="18dp"
+                    android:focusable="true" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Right side: Fire TV native-style QR code panel for phone typing/speaking -->
+        <LinearLayout
+            android:id="@+id/qrPanel"
+            android:layout_width="210dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingLeft="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/qr_title"
+                android:textColor="#FFFFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <ImageView
+                android:id="@+id/ivQr"
+                android:layout_width="160dp"
+                android:layout_height="160dp"
+                android:background="#FFFFFFFF"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/qr_title" />
+
+            <TextView
+                android:id="@+id/tvQrUrl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#FF9AA7BD"
+                android:textSize="11sp"
+                android:layout_marginTop="6dp"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/qr_hint"
+                android:textColor="#FF9AA7BD"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp"
+                android:gravity="center" />
+        </LinearLayout>
+
+    </LinearLayout>
+</FrameLayout>

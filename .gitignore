@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+android-helper/.gradle/
+android-helper/build/
+android-helper/app/build/
+android-helper/local.properties
