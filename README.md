@@ -1,21 +1,22 @@
 # Fire TV Keyboard, Suggestions & QR Input for Kodi
 
-Bring a **Fire TV-style keyboard with live autocomplete suggestions and phone QR typing** directly into Kodi—**no sideloaded APK required**:
+Bring a **Fire TV-style keyboard with live autocomplete suggestions and phone QR typing** directly into Kodi—**no sideloaded APK required**. Works on **Fire TV, Google TV, Android TV, Nvidia Shield, Windows, macOS, Linux, and Raspberry Pi**.
 
-- **Built-in Fire TV-Style Keyboard**: Automatically replaces Kodi's virtual keyboard with a clean, full-screen dark Fire TV 10-column key grid across all Kodi addons.
-- **Live Search Suggestions**: Fetches instant autocomplete suggestions as you type (press **Up** from the top row and click any suggestion to search immediately).
-- **Full Fire TV Remote Key Support**:
-  - **Play/Pause (`▶‖`)**: Search / Submit
-  - **Rewind (`⏪`)**: Delete / Backspace
-  - **Fast-Forward (`⏩`)**: Space
-  - **Menu (`☰`)**: Toggle `aA` / `ABC` case
-  - **Back (`↩`)**: Cancel & close
-  - **USB / Bluetooth / Number Keys**: Direct typing
+## Features
+- **Built-in Fire TV-Style Keyboard**: Automatically replaces Kodi's default virtual keyboard with a clean, full-screen dark Fire TV 10-column key grid (`1`–`0`, `a`–`z`) across all Kodi addons and skins.
+- **Live Autocomplete Suggestions**: Fetches instant search suggestions as you type (press **Up** from the top row and click any suggestion pill to search immediately).
+- **On-Key Remote Shortcuts**:
+  - `► Search` / **Play/Pause (`▶‖`)** — Submit search
+  - `« Delete` / **Rewind (`⏪`)** — Backspace
+  - `» Space` / **Fast-Forward (`⏩`)** — Insert space
+  - `≡ aA` / **Menu (`☰`)** — Toggle lowercase / UPPERCASE
+  - `← Cancel` / **Back (`↩`)** — Cancel & close
+  - **D-pad, Number Keys, & USB/Bluetooth Keyboards** — Full support
 - **Phone QR Code ("Scan to Type / Speak")**: Displays a QR code beside the keyboard. Scan it with your phone to type or use your phone's voice dictation—Kodi submits and closes the keyboard automatically.
 
 ---
 
-## Quick Install on Fire TV / Kodi
+## Quick Install (Fire TV / Google TV / Any Kodi Device)
 
 1. Open **Kodi → Settings → File Manager → Add Source**
 2. Enter **`https://kodi-box.github.io/`** and name it `kodi-box`
@@ -39,6 +40,6 @@ Open **Settings → Add-ons → My add-ons → Services → Fire TV Native Input
 
 ---
 
-## Building from Source
-- **Kodi Addon ZIP:** `python3 build_kodi_zip.py`
-- **Tests:** `python3 test_addon.py`
+## Building & Testing from Source
+- **Run Tests:** `python3 test_addon.py`
+- **Build Kodi Addon ZIP:** `python3 build_kodi_zip.py`
