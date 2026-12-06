@@ -85,6 +85,7 @@ class FireTVKeyboardDialog(_create_dialog_base()):
 
     def onInit(self):
         self._set_label(1001, self.heading)
+        self._refresh_key_case()
         self._refresh_input_display()
         self._refresh_suggestions_ui([])
         self._setup_qr()

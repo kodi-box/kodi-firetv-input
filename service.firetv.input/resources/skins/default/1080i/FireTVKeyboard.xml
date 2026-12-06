@@ -89,7 +89,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>3010</onleft><onright>3002</onright><onup>2001</onup><ondown>3011</ondown>
-      <label>1</label>
+      <label></label>
     </control>
     <control type="button" id="3002">
       <left>358</left><top>345</top><width>84</width><height>72</height>
@@ -100,7 +100,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>3001</onleft><onright>3003</onright><onup>2001</onup><ondown>3012</ondown>
-      <label>2</label>
+      <label></label>
     </control>
     <control type="button" id="3003">
       <left>451</left><top>345</top><width>84</width><height>72</height>
@@ -111,7 +111,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>3002</onleft><onright>3004</onright><onup>2001</onup><ondown>3013</ondown>
-      <label>3</label>
+      <label></label>
     </control>
     <control type="button" id="3004">
       <left>544</left><top>345</top><width>84</width><height>72</height>
@@ -122,7 +122,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>3003</onleft><onright>3005</onright><onup>2002</onup><ondown>3014</ondown>
-      <label>4</label>
+      <label></label>
     </control>
     <control type="button" id="3005">
       <left>637</left><top>345</top><width>84</width><height>72</height>
@@ -133,7 +133,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>3004</onleft><onright>3006</onright><onup>2002</onup><ondown>3015</ondown>
-      <label>5</label>
+      <label></label>
     </control>
     <control type="button" id="3006">
       <left>730</left><top>345</top><width>84</width><height>72</height>
@@ -144,7 +144,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>3005</onleft><onright>3007</onright><onup>2002</onup><ondown>3016</ondown>
-      <label>6</label>
+      <label></label>
     </control>
     <control type="button" id="3007">
       <left>823</left><top>345</top><width>84</width><height>72</height>
@@ -155,7 +155,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>3006</onleft><onright>3008</onright><onup>2003</onup><ondown>3017</ondown>
-      <label>7</label>
+      <label></label>
     </control>
     <control type="button" id="3008">
       <left>916</left><top>345</top><width>84</width><height>72</height>
@@ -166,7 +166,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>3007</onleft><onright>3009</onright><onup>2003</onup><ondown>3018</ondown>
-      <label>8</label>
+      <label></label>
     </control>
     <control type="button" id="3009">
       <left>1009</left><top>345</top><width>84</width><height>72</height>
@@ -177,7 +177,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>3008</onleft><onright>3010</onright><onup>2003</onup><ondown>3019</ondown>
-      <label>9</label>
+      <label></label>
     </control>
     <control type="button" id="3010">
       <left>1102</left><top>345</top><width>84</width><height>72</height>
@@ -188,7 +188,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>3009</onleft><onright>3001</onright><onup>2004</onup><ondown>3020</ondown>
-      <label>0</label>
+      <label></label>
     </control>
     <control type="button" id="3011">
       <left>265</left><top>427</top><width>84</width><height>72</height>
