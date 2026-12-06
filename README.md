@@ -25,15 +25,15 @@ Kodi only renders an OpenGL keyboard, so this tiny helper APK gives Kodi access 
 1. On Fire TV: **Settings → My Fire TV → Developer Options → Install unknown apps** → enable **Downloader**
 2. Open **Downloader** and enter:
    ```
-   https://github.com/kodi-box/kodi-firetv-input/releases/download/v1.0.0/firetv-kodi-input-helper-v1.0.0.apk
+   https://github.com/kodi-box/kodi-firetv-input/releases/download/v1.0.2/firetv-kodi-input-helper-v1.0.2.apk
    ```
 3. Select **Go** → **Install** → **Done** *(you don't need to open the helper app — Kodi launches it automatically whenever a search box opens)*
 
 #### Option B — ADB from Mac / Windows / Linux
 ```bash
 adb connect <FIRETV_IP>:5555
-curl -LO https://github.com/kodi-box/kodi-firetv-input/releases/download/v1.0.0/firetv-kodi-input-helper-v1.0.0.apk
-adb install -r firetv-kodi-input-helper-v1.0.0.apk
+curl -LO https://github.com/kodi-box/kodi-firetv-input/releases/download/v1.0.2/firetv-kodi-input-helper-v1.0.2.apk
+adb install -r firetv-kodi-input-helper-v1.0.2.apk
 ```
 
 > **Optional (No APK):** In Kodi addon settings, switch **Input Mode** to **QR Code Overlay Only** to type/speak from your phone without sideloading the APK.
@@ -44,7 +44,7 @@ adb install -r firetv-kodi-input-helper-v1.0.0.apk
 Open **Settings → Add-ons → My add-ons → Services → Fire TV Native Input & QR Keyboard → Configure**:
 - **Enable automatic keyboard interception** (default: On)
 - **Input Mode**: `Fire TV Native Helper + QR Code` or `QR Code Overlay Only`
-- **Show QR code inside Fire TV Native Helper** (default: On)
+- **Show QR code inside Fire TV Native Helper** (default: Off)
 - **Close Kodi keyboard when Back is pressed** (default: On)
 - **Local Web Server Port** (default: `8765`)
 
