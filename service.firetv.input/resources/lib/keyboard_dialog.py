@@ -27,14 +27,34 @@ KEY_ROWS_UPPER = [
 
 SUGGESTION_IDS = (2001, 2002, 2003, 2004)
 
-# Kodi action IDs
-ACTION_PREVIOUS_MENU = 10
-ACTION_NAV_BACK = 92
-ACTION_BACKSPACE = 110
-ACTION_PLAYER_PLAYPAUSE = 12
-ACTION_PLAYER_PLAY = 79
-ACTION_PLAYER_FORWARD = 77
-ACTION_PLAYER_REWIND = 78
+# Kodi action IDs (resolved from xbmcgui when running inside Kodi)
+def _aid(name: str, default: int) -> int:
+    return getattr(xbmcgui, name, default) if xbmcgui is not None else default
+
+
+ACTION_PREVIOUS_MENU = _aid("ACTION_PREVIOUS_MENU", 10)
+ACTION_NAV_BACK = _aid("ACTION_NAV_BACK", 92)
+ACTION_BACKSPACE = _aid("ACTION_BACKSPACE", 110)
+ACTION_PAUSE = _aid("ACTION_PAUSE", 12)
+ACTION_STOP = _aid("ACTION_STOP", 13)
+ACTION_NEXT_ITEM = _aid("ACTION_NEXT_ITEM", 14)
+ACTION_PREV_ITEM = _aid("ACTION_PREV_ITEM", 15)
+ACTION_STEP_FORWARD = _aid("ACTION_STEP_FORWARD", 20)
+ACTION_STEP_BACK = _aid("ACTION_STEP_BACK", 21)
+ACTION_PLAYER_FORWARD = _aid("ACTION_PLAYER_FORWARD", 77)
+ACTION_PLAYER_REWIND = _aid("ACTION_PLAYER_REWIND", 78)
+ACTION_PLAYER_PLAY = _aid("ACTION_PLAYER_PLAY", 79)
+ACTION_PLAYER_PLAYPAUSE = _aid("ACTION_PLAYER_PLAYPAUSE", 229)
+ACTION_CONTEXT_MENU = _aid("ACTION_CONTEXT_MENU", 117)
+ACTION_REMOTE_0 = _aid("ACTION_REMOTE_0", 58)
+ACTION_REMOTE_9 = _aid("ACTION_REMOTE_9", 67)
+
+SUBMIT_ACTIONS = {ACTION_PLAYER_PLAYPAUSE, ACTION_PLAYER_PLAY, ACTION_PAUSE, 68}
+DELETE_ACTIONS = {ACTION_BACKSPACE, ACTION_PLAYER_REWIND, ACTION_STEP_BACK, ACTION_PREV_ITEM}
+SPACE_ACTIONS = {ACTION_PLAYER_FORWARD, ACTION_STEP_FORWARD, ACTION_NEXT_ITEM}
+SHIFT_ACTIONS = {ACTION_CONTEXT_MENU}
+CLEAR_ACTIONS = {ACTION_STOP}
+CANCEL_ACTIONS = {ACTION_PREVIOUS_MENU, ACTION_NAV_BACK}
 
 
 def _create_dialog_base():
@@ -235,11 +255,24 @@ class FireTVKeyboardDialog(_create_dialog_base()):
 
     def onAction(self, action):
         aid = action.getId()
-        if aid in (ACTION_PREVIOUS_MENU, ACTION_NAV_BACK):
+        if aid in CANCEL_ACTIONS:
             self._cancel()
-        elif aid in (ACTION_PLAYER_PLAYPAUSE, ACTION_PLAYER_PLAY):
+        elif aid in SUBMIT_ACTIONS:
             self._submit()
-        elif aid in (ACTION_BACKSPACE, ACTION_PLAYER_REWIND):
+        elif aid in DELETE_ACTIONS:
             self._backspace()
-        elif aid == ACTION_PLAYER_FORWARD:
+        elif aid in SPACE_ACTIONS:
             self._append_char(" ")
+        elif aid in SHIFT_ACTIONS:
+            self.uppercase = not self.uppercase
+            self._refresh_key_case()
+        elif aid in CLEAR_ACTIONS:
+            self._clear()
+        elif ACTION_REMOTE_0 <= aid <= ACTION_REMOTE_9:
+            self._append_char(str(aid - ACTION_REMOTE_0))
+        else:
+            # Support direct USB/Bluetooth/Fire TV app keyboard typing via buttonCode
+            code = action.getButtonCode() if hasattr(action, "getButtonCode") else 0
+            ascii_code = code & 0xFF
+            if (code & 0xF000) == 0xF000 and 32 <= ascii_code <= 126:
+                self._append_char(chr(ascii_code))
