@@ -141,7 +141,7 @@ class FireTVKeyboardDialog(_create_dialog_base()):
         for r_idx, row in enumerate(rows):
             for c_idx, ch in enumerate(row):
                 self._set_label(3001 + r_idx * 10 + c_idx, ch)
-        self._set_label(4001, "ABC" if self.uppercase else "aA")
+        self._set_label(4001, "≡  ABC" if self.uppercase else "≡  aA")
 
     def _refresh_suggestions_ui(self, items: list):
         self._suggestions = list(items[: len(SUGGESTION_IDS)])

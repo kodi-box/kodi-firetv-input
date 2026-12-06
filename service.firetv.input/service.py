@@ -106,7 +106,6 @@ class FireTVInputService:
         text = dialog.result_text
         del dialog
 
-        self._cooldown_until = time.time() + self.cooldown_seconds
         if action == "submit":
             self.state.mark_finished("completed")
             kodi_bridge.log(f"Built-in keyboard submit (len={len(text)})")
@@ -119,6 +118,15 @@ class FireTVInputService:
             self.state.mark_finished("cancelled")
             if self.close_kodi_on_cancel and kodi_bridge.is_keyboard_visible():
                 kodi_bridge.send_remote_action("back")
+
+        # Wait briefly for Kodi's underlying virtual keyboard to finish closing
+        # so reopening Search right after Back/Submit never gets swallowed by cooldown.
+        deadline = time.time() + 0.8
+        while time.time() < deadline and kodi_bridge.is_keyboard_visible():
+            if self.monitor.waitForAbort(0.05):
+                break
+        self._kb_was_visible = kodi_bridge.is_keyboard_visible()
+        self._cooldown_until = time.time() + 0.25
 
     def _drain_events(self):
         while True:
@@ -181,8 +189,16 @@ class FireTVInputService:
             kb_visible = kodi_bridge.is_keyboard_visible()
             now = time.time()
 
-            if self.enabled and kb_visible and not self._kb_was_visible and now >= self._cooldown_until:
-                self._handle_keyboard_opened()
+            if self.enabled and kb_visible and not self._kb_was_visible:
+                if now >= self._cooldown_until:
+                    self._handle_keyboard_opened()
+                    # Re-read state after blocking dialog (built-in keyboard already updated _kb_was_visible)
+                    kb_visible = kodi_bridge.is_keyboard_visible()
+                else:
+                    # Don't mark _kb_was_visible=True while cooling down so a quick reopen still triggers
+                    if self.monitor.waitForAbort(0.1):
+                        break
+                    continue
 
             if not kb_visible and self._kb_was_visible:
                 # Keyboard closed natively (e.g. user finished or pressed Back)

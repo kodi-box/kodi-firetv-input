@@ -12,7 +12,7 @@
       <texture>scrim.png</texture>
     </control>
     <control type="image">
-      <left>220</left><top>105</top><width>1010</width><height>870</height>
+      <left>220</left><top>105</top><width>1010</width><height>780</height>
       <texture border="14">card.png</texture>
     </control>
     <control type="label" id="1001">
@@ -529,7 +529,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>4004</onleft><onright>4002</onright><onup>3031</onup><ondown>4010</ondown>
-      <label>aA</label>
+      <label>≡  aA</label>
     </control>
     <control type="button" id="4002">
       <left>451</left><top>679</top><width>363</width><height>68</height>
@@ -540,7 +540,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>4001</onleft><onright>4003</onright><onup>3034</onup><ondown>4011</ondown>
-      <label>Space</label>
+      <label>»  Space</label>
     </control>
     <control type="button" id="4003">
       <left>823</left><top>679</top><width>177</width><height>68</height>
@@ -551,7 +551,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">key_nf.png</texturenofocus>
       <onleft>4002</onleft><onright>4004</onright><onup>3037</onup><ondown>4011</ondown>
-      <label>Delete</label>
+      <label>«  Delete</label>
     </control>
     <control type="button" id="4004">
       <left>1009</left><top>679</top><width>177</width><height>68</height>
@@ -573,7 +573,7 @@
       <texturefocus border="8">key_fo.png</texturefocus>
       <texturenofocus border="8">btn_accent_nf.png</texturenofocus>
       <onleft>4011</onleft><onright>4011</onright><onup>4001</onup>
-      <label>Cancel</label>
+      <label>←  Cancel</label>
     </control>
     <control type="button" id="4011">
       <left>630</left><top>761</top><width>556</width><height>72</height>
@@ -584,14 +584,7 @@
       <texturefocus border="8">btn_accent_fo.png</texturefocus>
       <texturenofocus border="8">btn_accent_nf.png</texturenofocus>
       <onleft>4010</onleft><onright>4010</onright><onup>4002</onup>
-      <label>Search / Done</label>
-    </control>
-    <control type="label" id="1003">
-      <left>265</left><top>845</top><width>920</width><height>34</height>
-      <font>font12</font>
-      <textcolor>FF9AA7BD</textcolor>
-      <align>center</align>
-      <label>Play/Pause: Search  •  Rewind: Delete  •  Fast-Fwd: Space  •  Up: Suggestions</label>
+      <label>►  Search</label>
     </control>
     <control type="image">
       <left>1260</left><top>105</top><width>440</width><height>560</height>
