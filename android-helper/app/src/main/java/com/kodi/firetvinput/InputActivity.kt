@@ -10,7 +10,6 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
-import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -35,9 +34,6 @@ class InputActivity : Activity() {
 
     private lateinit var tvHeading: TextView
     private lateinit var etInput: EditText
-    private lateinit var btnSubmit: Button
-    private lateinit var btnClear: Button
-    private lateinit var btnCancel: Button
     private lateinit var qrPanel: LinearLayout
     private lateinit var ivQr: ImageView
     private lateinit var tvQrUrl: TextView
@@ -55,9 +51,6 @@ class InputActivity : Activity() {
 
         tvHeading = findViewById(R.id.tvHeading)
         etInput = findViewById(R.id.etInput)
-        btnSubmit = findViewById(R.id.btnSubmit)
-        btnClear = findViewById(R.id.btnClear)
-        btnCancel = findViewById(R.id.btnCancel)
         qrPanel = findViewById(R.id.qrPanel)
         ivQr = findViewById(R.id.ivQr)
         tvQrUrl = findViewById(R.id.tvQrUrl)
@@ -85,7 +78,7 @@ class InputActivity : Activity() {
         }
         val initialText = uri?.getQueryParameter("text").orEmpty()
         val qrUrl = uri?.getQueryParameter("qr").orEmpty()
-        val showQr = (uri?.getQueryParameter("show_qr") ?: "1") != "0"
+        val showQr = (uri?.getQueryParameter("show_qr") ?: "0") == "1"
 
         tvHeading.text = heading
         etInput.setText(initialText)
@@ -139,13 +132,6 @@ class InputActivity : Activity() {
             }
             false
         }
-
-        btnSubmit.setOnClickListener { submitAndClose() }
-        btnClear.setOnClickListener {
-            etInput.setText("")
-            etInput.requestFocus()
-        }
-        btnCancel.setOnClickListener { cancelAndClose() }
     }
 
     override fun onBackPressed() {

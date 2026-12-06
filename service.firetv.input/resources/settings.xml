@@ -21,7 +21,7 @@
                 </setting>
                 <setting id="show_qr_in_helper" type="boolean" label="30014">
                     <level>0</level>
-                    <default>true</default>
+                    <default>false</default>
                     <control type="toggle"/>
                 </setting>
                 <setting id="close_kodi_on_cancel" type="boolean" label="30015">

@@ -2,11 +2,11 @@
 <resources>
     <string name="app_name">Fire TV Kodi Input</string>
     <string name="default_heading">Search in Kodi</string>
-    <string name="input_hint">Type with remote, hold Alexa Mic to speak, or scan QR…</string>
+    <string name="input_hint">Type with remote or hold Alexa Mic to speak…</string>
     <string name="btn_submit">Search / Done</string>
     <string name="btn_clear">Clear</string>
     <string name="btn_cancel">Cancel</string>
     <string name="qr_title">Scan with Phone</string>
     <string name="qr_hint">Type or speak from your phone</string>
-    <string name="voice_hint">Tip: Hold the Microphone button on your Fire TV remote to dictate, or use the Fire TV mobile app.</string>
+    <string name="voice_hint">Press Search or Play/Pause to submit • Back to cancel • Hold Mic to dictate</string>
 </resources>

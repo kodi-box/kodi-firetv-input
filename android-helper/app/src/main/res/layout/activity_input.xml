@@ -2,26 +2,25 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingLeft="40dp"
-    android:paddingRight="40dp"
+    android:background="#FF0D1117"
+    android:paddingLeft="48dp"
+    android:paddingRight="48dp"
     android:paddingTop="28dp"
-    android:paddingBottom="28dp">
+    android:paddingBottom="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top|center_horizontal"
-        android:background="@drawable/bg_panel"
         android:orientation="horizontal"
-        android:padding="24dp">
+        android:gravity="top">
 
-        <!-- Left side: Native Fire TV EditText + remote-friendly action buttons -->
+        <!-- Left side: Clean native Fire TV search bar -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:paddingRight="20dp">
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvHeading"
@@ -31,7 +30,7 @@
                 android:textColor="#FFFF9900"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp" />
 
             <EditText
                 android:id="@+id/etInput"
@@ -56,74 +55,32 @@
                 android:text="@string/voice_hint"
                 android:textColor="#FF9AA7BD"
                 android:textSize="13sp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="16dp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btnSubmit"
-                    android:layout_width="wrap_content"
-                    android:layout_height="46dp"
-                    android:background="@drawable/bg_button"
-                    android:text="@string/btn_submit"
-                    android:textColor="#FFFFFFFF"
-                    android:textStyle="bold"
-                    android:paddingLeft="20dp"
-                    android:paddingRight="20dp"
-                    android:layout_marginRight="12dp"
-                    android:focusable="true" />
-
-                <Button
-                    android:id="@+id/btnClear"
-                    android:layout_width="wrap_content"
-                    android:layout_height="46dp"
-                    android:background="@drawable/bg_button"
-                    android:text="@string/btn_clear"
-                    android:textColor="#FFFFFFFF"
-                    android:paddingLeft="18dp"
-                    android:paddingRight="18dp"
-                    android:layout_marginRight="12dp"
-                    android:focusable="true" />
-
-                <Button
-                    android:id="@+id/btnCancel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="46dp"
-                    android:background="@drawable/bg_button"
-                    android:text="@string/btn_cancel"
-                    android:textColor="#FFFFFFFF"
-                    android:paddingLeft="18dp"
-                    android:paddingRight="18dp"
-                    android:focusable="true" />
-            </LinearLayout>
+                android:layout_marginTop="8dp" />
         </LinearLayout>
 
-        <!-- Right side: Fire TV native-style QR code panel for phone typing/speaking -->
+        <!-- Right side: Optional QR code panel (hidden unless enabled in addon settings) -->
         <LinearLayout
             android:id="@+id/qrPanel"
-            android:layout_width="210dp"
+            android:layout_width="180dp"
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingLeft="16dp">
+            android:paddingLeft="24dp"
+            android:visibility="gone">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/qr_title"
                 android:textColor="#FFFFFFFF"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginBottom="6dp" />
 
             <ImageView
                 android:id="@+id/ivQr"
-                android:layout_width="160dp"
-                android:layout_height="160dp"
+                android:layout_width="132dp"
+                android:layout_height="132dp"
                 android:background="#FFFFFFFF"
                 android:padding="6dp"
                 android:scaleType="fitCenter"
@@ -135,16 +92,7 @@
                 android:layout_height="wrap_content"
                 android:textColor="#FF9AA7BD"
                 android:textSize="11sp"
-                android:layout_marginTop="6dp"
-                android:gravity="center" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/qr_hint"
-                android:textColor="#FF9AA7BD"
-                android:textSize="12sp"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="4dp"
                 android:gravity="center" />
         </LinearLayout>
 
