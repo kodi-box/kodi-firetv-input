@@ -25,15 +25,15 @@ Kodi only renders an OpenGL keyboard, so this tiny helper APK gives Kodi access 
 1. On Fire TV: **Settings → My Fire TV → Developer Options → Install unknown apps** → enable **Downloader**
 2. Open **Downloader** and enter:
    ```
-   https://github.com/kodi-box/kodi-firetv-input/releases/download/v1.0.3/firetv-kodi-input-helper-v1.0.3.apk
+   https://github.com/kodi-box/kodi-firetv-input/releases/download/v1.0.4/firetv-kodi-input-helper-v1.0.4.apk
    ```
 3. Select **Go** → **Install** → **Done** *(you don't need to open the helper app — Kodi launches it automatically whenever a search box opens)*
 
 #### Option B — ADB from Mac / Windows / Linux
 ```bash
 adb connect <FIRETV_IP>:5555
-curl -LO https://github.com/kodi-box/kodi-firetv-input/releases/download/v1.0.3/firetv-kodi-input-helper-v1.0.3.apk
-adb install -r firetv-kodi-input-helper-v1.0.3.apk
+curl -LO https://github.com/kodi-box/kodi-firetv-input/releases/download/v1.0.4/firetv-kodi-input-helper-v1.0.4.apk
+adb install -r firetv-kodi-input-helper-v1.0.4.apk
 ```
 
 > **Optional (No APK):** In Kodi addon settings, switch **Input Mode** to **QR Code Overlay Only** to type/speak from your phone without sideloading the APK.

@@ -122,8 +122,8 @@ class FireTVInputService:
         self._pending_submit = None
         kodi_bridge.log(f"Injecting text into Kodi (len={len(text)}, done={done})")
         resp = kodi_bridge.send_text(text, done=done)
+        kodi_bridge.log(f"Input.SendText response: {resp}")
         if resp.get("result") != "OK" and attempts_left > 1:
-            kodi_bridge.log(f"Input.SendText retry needed (resp={resp})", "warning")
             self._pending_submit = (text, done, time.time() + 0.25, attempts_left - 1)
 
     def run(self):
