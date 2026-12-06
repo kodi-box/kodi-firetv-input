@@ -28,19 +28,27 @@ msgid "Input Mode"
 msgstr ""
 
 msgctxt "#30012"
-msgid "Fire TV Native Helper + QR Code (Recommended)"
+msgid "Built-in Fire TV Keyboard + Suggestions + QR (Recommended)"
 msgstr ""
 
 msgctxt "#30013"
-msgid "QR Code Overlay Only (No APK Required)"
+msgid "QR Code Overlay Only"
 msgstr ""
 
 msgctxt "#30014"
-msgid "Show QR code inside Fire TV Native Helper"
+msgid "Show QR code inside Android Helper APK"
 msgstr ""
 
 msgctxt "#30015"
 msgid "Close Kodi keyboard when Back is pressed"
+msgstr ""
+
+msgctxt "#30016"
+msgid "Android Helper APK (Fire TV System Keyboard)"
+msgstr ""
+
+msgctxt "#30017"
+msgid "Show live search autocomplete suggestions"
 msgstr ""
 
 msgctxt "#30020"

@@ -7,6 +7,7 @@ import xbmc
 import xbmcaddon
 
 from resources.lib import kodi_bridge
+from resources.lib.keyboard_dialog import FireTVKeyboardDialog
 from resources.lib.qr_overlay import QROverlayDialog
 from resources.lib.web_server import InputSessionState, LocalInputServer
 
@@ -39,7 +40,9 @@ class FireTVInputService:
 
     def _load_settings(self):
         self.enabled = self.addon.getSettingBool("enabled")
-        self.input_mode = self.addon.getSettingInt("input_mode")  # 0=Native Helper + QR, 1=QR Only
+        # 0=Built-in Fire TV Keyboard + Suggestions + QR, 1=Android Helper APK, 2=QR Only
+        self.input_mode = self.addon.getSettingInt("input_mode")
+        self.enable_suggestions = self.addon.getSettingBool("enable_suggestions")
         self.show_qr_in_helper = self.addon.getSettingBool("show_qr_in_helper")
         self.close_kodi_on_cancel = self.addon.getSettingBool("close_kodi_on_cancel")
         self.port = self.addon.getSettingInt("server_port") or 8765
@@ -69,8 +72,9 @@ class FireTVInputService:
         lan_ip = kodi_bridge.get_lan_ip()
         qr_url = f"http://{lan_ip}:{self.port}/?t={token}"
 
-        use_android_helper = (self.input_mode == 0) and kodi_bridge.is_android()
-        if use_android_helper:
+        if self.input_mode == 0:
+            self._open_builtin_keyboard(heading, initial_text, qr_url)
+        elif self.input_mode == 1 and kodi_bridge.is_android():
             kodi_bridge.launch_android_helper(
                 package_name=self.helper_package,
                 port=self.port,
@@ -82,6 +86,39 @@ class FireTVInputService:
             )
         else:
             self.overlay.show(qr_url, heading)
+
+    def _open_builtin_keyboard(self, heading: str, initial_text: str, qr_url: str):
+        addon_path = self.addon.getAddonInfo("path")
+        kodi_bridge.log(f"Opening built-in Fire TV keyboard (suggestions={self.enable_suggestions})")
+        dialog = FireTVKeyboardDialog(
+            "FireTVKeyboard.xml",
+            addon_path,
+            "default",
+            "1080i",
+            heading=heading,
+            initial_text=initial_text,
+            qr_url=qr_url,
+            state=self.state,
+            enable_suggestions=self.enable_suggestions,
+        )
+        dialog.doModal()
+        action = dialog.result_action
+        text = dialog.result_text
+        del dialog
+
+        self._cooldown_until = time.time() + self.cooldown_seconds
+        if action == "submit":
+            self.state.mark_finished("completed")
+            kodi_bridge.log(f"Built-in keyboard submit (len={len(text)})")
+            resp = kodi_bridge.send_text(text, done=True)
+            kodi_bridge.log(f"Input.SendText response: {resp}")
+        elif action == "phone":
+            self._drain_events()
+            self._flush_pending_submit()
+        else:
+            self.state.mark_finished("cancelled")
+            if self.close_kodi_on_cancel and kodi_bridge.is_keyboard_visible():
+                kodi_bridge.send_remote_action("back")
 
     def _drain_events(self):
         while True:

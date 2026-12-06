@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">3011</defaultcontrol>
+  <coordinates>
+    <system>1</system>
+    <left>0</left>
+    <top>0</top>
+  </coordinates>
+  <controls>
+    <control type="image">
+      <left>0</left><top>0</top><width>1920</width><height>1080</height>
+      <texture>scrim.png</texture>
+    </control>
+    <control type="image">
+      <left>220</left><top>105</top><width>1010</width><height>870</height>
+      <texture border="14">card.png</texture>
+    </control>
+    <control type="label" id="1001">
+      <left>265</left><top>130</top><width>920</width><height>36</height>
+      <font>font13</font>
+      <textcolor>FFFF9900</textcolor>
+      <label>New Search</label>
+    </control>
+    <control type="image">
+      <left>265</left><top>174</top><width>920</width><height>76</height>
+      <texture border="10">input_bg.png</texture>
+    </control>
+    <control type="label" id="1002">
+      <left>287</left><top>174</top><width>876</width><height>76</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <aligny>center</aligny>
+      <label></label>
+    </control>
+    <control type="button" id="2001">
+      <left>265</left><top>268</top><width>222</width><height>52</height>
+      <font>font12</font>
+      <textcolor>FFE2E8F0</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <textoffsetx>10</textoffsetx>
+      <texturefocus border="12">sugg_fo.png</texturefocus>
+      <texturenofocus border="12">sugg_nf.png</texturenofocus>
+      <onleft>2004</onleft><onright>2002</onright><ondown>3002</ondown>
+      <label></label>
+    </control>
+    <control type="button" id="2002">
+      <left>497</left><top>268</top><width>222</width><height>52</height>
+      <font>font12</font>
+      <textcolor>FFE2E8F0</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <textoffsetx>10</textoffsetx>
+      <texturefocus border="12">sugg_fo.png</texturefocus>
+      <texturenofocus border="12">sugg_nf.png</texturenofocus>
+      <onleft>2001</onleft><onright>2003</onright><ondown>3004</ondown>
+      <label></label>
+    </control>
+    <control type="button" id="2003">
+      <left>729</left><top>268</top><width>222</width><height>52</height>
+      <font>font12</font>
+      <textcolor>FFE2E8F0</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <textoffsetx>10</textoffsetx>
+      <texturefocus border="12">sugg_fo.png</texturefocus>
+      <texturenofocus border="12">sugg_nf.png</texturenofocus>
+      <onleft>2002</onleft><onright>2004</onright><ondown>3006</ondown>
+      <label></label>
+    </control>
+    <control type="button" id="2004">
+      <left>961</left><top>268</top><width>222</width><height>52</height>
+      <font>font12</font>
+      <textcolor>FFE2E8F0</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <textoffsetx>10</textoffsetx>
+      <texturefocus border="12">sugg_fo.png</texturefocus>
+      <texturenofocus border="12">sugg_nf.png</texturenofocus>
+      <onleft>2003</onleft><onright>2001</onright><ondown>3008</ondown>
+      <label></label>
+    </control>
+    <control type="button" id="3001">
+      <left>265</left><top>345</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3010</onleft><onright>3002</onright><onup>2001</onup><ondown>3011</ondown>
+      <label>1</label>
+    </control>
+    <control type="button" id="3002">
+      <left>358</left><top>345</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3001</onleft><onright>3003</onright><onup>2001</onup><ondown>3012</ondown>
+      <label>2</label>
+    </control>
+    <control type="button" id="3003">
+      <left>451</left><top>345</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3002</onleft><onright>3004</onright><onup>2001</onup><ondown>3013</ondown>
+      <label>3</label>
+    </control>
+    <control type="button" id="3004">
+      <left>544</left><top>345</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3003</onleft><onright>3005</onright><onup>2002</onup><ondown>3014</ondown>
+      <label>4</label>
+    </control>
+    <control type="button" id="3005">
+      <left>637</left><top>345</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3004</onleft><onright>3006</onright><onup>2002</onup><ondown>3015</ondown>
+      <label>5</label>
+    </control>
+    <control type="button" id="3006">
+      <left>730</left><top>345</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3005</onleft><onright>3007</onright><onup>2002</onup><ondown>3016</ondown>
+      <label>6</label>
+    </control>
+    <control type="button" id="3007">
+      <left>823</left><top>345</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3006</onleft><onright>3008</onright><onup>2003</onup><ondown>3017</ondown>
+      <label>7</label>
+    </control>
+    <control type="button" id="3008">
+      <left>916</left><top>345</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3007</onleft><onright>3009</onright><onup>2003</onup><ondown>3018</ondown>
+      <label>8</label>
+    </control>
+    <control type="button" id="3009">
+      <left>1009</left><top>345</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3008</onleft><onright>3010</onright><onup>2003</onup><ondown>3019</ondown>
+      <label>9</label>
+    </control>
+    <control type="button" id="3010">
+      <left>1102</left><top>345</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3009</onleft><onright>3001</onright><onup>2004</onup><ondown>3020</ondown>
+      <label>0</label>
+    </control>
+    <control type="button" id="3011">
+      <left>265</left><top>427</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3020</onleft><onright>3012</onright><onup>3001</onup><ondown>3021</ondown>
+      <label>a</label>
+    </control>
+    <control type="button" id="3012">
+      <left>358</left><top>427</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3011</onleft><onright>3013</onright><onup>3002</onup><ondown>3022</ondown>
+      <label>b</label>
+    </control>
+    <control type="button" id="3013">
+      <left>451</left><top>427</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3012</onleft><onright>3014</onright><onup>3003</onup><ondown>3023</ondown>
+      <label>c</label>
+    </control>
+    <control type="button" id="3014">
+      <left>544</left><top>427</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3013</onleft><onright>3015</onright><onup>3004</onup><ondown>3024</ondown>
+      <label>d</label>
+    </control>
+    <control type="button" id="3015">
+      <left>637</left><top>427</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3014</onleft><onright>3016</onright><onup>3005</onup><ondown>3025</ondown>
+      <label>e</label>
+    </control>
+    <control type="button" id="3016">
+      <left>730</left><top>427</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3015</onleft><onright>3017</onright><onup>3006</onup><ondown>3026</ondown>
+      <label>f</label>
+    </control>
+    <control type="button" id="3017">
+      <left>823</left><top>427</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3016</onleft><onright>3018</onright><onup>3007</onup><ondown>3027</ondown>
+      <label>g</label>
+    </control>
+    <control type="button" id="3018">
+      <left>916</left><top>427</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3017</onleft><onright>3019</onright><onup>3008</onup><ondown>3028</ondown>
+      <label>h</label>
+    </control>
+    <control type="button" id="3019">
+      <left>1009</left><top>427</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3018</onleft><onright>3020</onright><onup>3009</onup><ondown>3029</ondown>
+      <label>i</label>
+    </control>
+    <control type="button" id="3020">
+      <left>1102</left><top>427</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3019</onleft><onright>3011</onright><onup>3010</onup><ondown>3030</ondown>
+      <label>j</label>
+    </control>
+    <control type="button" id="3021">
+      <left>265</left><top>509</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3030</onleft><onright>3022</onright><onup>3011</onup><ondown>3031</ondown>
+      <label>k</label>
+    </control>
+    <control type="button" id="3022">
+      <left>358</left><top>509</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3021</onleft><onright>3023</onright><onup>3012</onup><ondown>3032</ondown>
+      <label>l</label>
+    </control>
+    <control type="button" id="3023">
+      <left>451</left><top>509</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3022</onleft><onright>3024</onright><onup>3013</onup><ondown>3033</ondown>
+      <label>m</label>
+    </control>
+    <control type="button" id="3024">
+      <left>544</left><top>509</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3023</onleft><onright>3025</onright><onup>3014</onup><ondown>3034</ondown>
+      <label>n</label>
+    </control>
+    <control type="button" id="3025">
+      <left>637</left><top>509</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3024</onleft><onright>3026</onright><onup>3015</onup><ondown>3035</ondown>
+      <label>o</label>
+    </control>
+    <control type="button" id="3026">
+      <left>730</left><top>509</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3025</onleft><onright>3027</onright><onup>3016</onup><ondown>3036</ondown>
+      <label>p</label>
+    </control>
+    <control type="button" id="3027">
+      <left>823</left><top>509</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3026</onleft><onright>3028</onright><onup>3017</onup><ondown>3037</ondown>
+      <label>q</label>
+    </control>
+    <control type="button" id="3028">
+      <left>916</left><top>509</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3027</onleft><onright>3029</onright><onup>3018</onup><ondown>3038</ondown>
+      <label>r</label>
+    </control>
+    <control type="button" id="3029">
+      <left>1009</left><top>509</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3028</onleft><onright>3030</onright><onup>3019</onup><ondown>3039</ondown>
+      <label>s</label>
+    </control>
+    <control type="button" id="3030">
+      <left>1102</left><top>509</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3029</onleft><onright>3021</onright><onup>3020</onup><ondown>3040</ondown>
+      <label>t</label>
+    </control>
+    <control type="button" id="3031">
+      <left>265</left><top>591</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3040</onleft><onright>3032</onright><onup>3021</onup><ondown>4001</ondown>
+      <label>u</label>
+    </control>
+    <control type="button" id="3032">
+      <left>358</left><top>591</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3031</onleft><onright>3033</onright><onup>3022</onup><ondown>4001</ondown>
+      <label>v</label>
+    </control>
+    <control type="button" id="3033">
+      <left>451</left><top>591</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3032</onleft><onright>3034</onright><onup>3023</onup><ondown>4002</ondown>
+      <label>w</label>
+    </control>
+    <control type="button" id="3034">
+      <left>544</left><top>591</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3033</onleft><onright>3035</onright><onup>3024</onup><ondown>4002</ondown>
+      <label>x</label>
+    </control>
+    <control type="button" id="3035">
+      <left>637</left><top>591</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3034</onleft><onright>3036</onright><onup>3025</onup><ondown>4002</ondown>
+      <label>y</label>
+    </control>
+    <control type="button" id="3036">
+      <left>730</left><top>591</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3035</onleft><onright>3037</onright><onup>3026</onup><ondown>4002</ondown>
+      <label>z</label>
+    </control>
+    <control type="button" id="3037">
+      <left>823</left><top>591</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3036</onleft><onright>3038</onright><onup>3027</onup><ondown>4003</ondown>
+      <label>-</label>
+    </control>
+    <control type="button" id="3038">
+      <left>916</left><top>591</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3037</onleft><onright>3039</onright><onup>3028</onup><ondown>4003</ondown>
+      <label>'</label>
+    </control>
+    <control type="button" id="3039">
+      <left>1009</left><top>591</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3038</onleft><onright>3040</onright><onup>3029</onup><ondown>4004</ondown>
+      <label>.</label>
+    </control>
+    <control type="button" id="3040">
+      <left>1102</left><top>591</top><width>84</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>3039</onleft><onright>3031</onright><onup>3030</onup><ondown>4004</ondown>
+      <label>:</label>
+    </control>
+    <control type="button" id="4001">
+      <left>265</left><top>679</top><width>177</width><height>68</height>
+      <font>font13</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>4004</onleft><onright>4002</onright><onup>3031</onup><ondown>4010</ondown>
+      <label>aA</label>
+    </control>
+    <control type="button" id="4002">
+      <left>451</left><top>679</top><width>363</width><height>68</height>
+      <font>font13</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>4001</onleft><onright>4003</onright><onup>3034</onup><ondown>4011</ondown>
+      <label>Space</label>
+    </control>
+    <control type="button" id="4003">
+      <left>823</left><top>679</top><width>177</width><height>68</height>
+      <font>font13</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>4002</onleft><onright>4004</onright><onup>3037</onup><ondown>4011</ondown>
+      <label>Delete</label>
+    </control>
+    <control type="button" id="4004">
+      <left>1009</left><top>679</top><width>177</width><height>68</height>
+      <font>font13</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">key_nf.png</texturenofocus>
+      <onleft>4003</onleft><onright>4001</onright><onup>3039</onup><ondown>4011</ondown>
+      <label>Clear</label>
+    </control>
+    <control type="button" id="4010">
+      <left>265</left><top>761</top><width>350</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFE2E8F0</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">key_fo.png</texturefocus>
+      <texturenofocus border="8">btn_accent_nf.png</texturenofocus>
+      <onleft>4011</onleft><onright>4011</onright><onup>4001</onup>
+      <label>Cancel</label>
+    </control>
+    <control type="button" id="4011">
+      <left>630</left><top>761</top><width>556</width><height>72</height>
+      <font>font14</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FF0B0E14</focusedcolor>
+      <align>center</align><aligny>center</aligny>
+      <texturefocus border="8">btn_accent_fo.png</texturefocus>
+      <texturenofocus border="8">btn_accent_nf.png</texturenofocus>
+      <onleft>4010</onleft><onright>4010</onright><onup>4002</onup>
+      <label>Search / Done</label>
+    </control>
+    <control type="label" id="1003">
+      <left>265</left><top>845</top><width>920</width><height>34</height>
+      <font>font12</font>
+      <textcolor>FF9AA7BD</textcolor>
+      <align>center</align>
+      <label>Play/Pause: Search  •  Rewind: Delete  •  Fast-Fwd: Space  •  Up: Suggestions</label>
+    </control>
+    <control type="image">
+      <left>1260</left><top>105</top><width>440</width><height>560</height>
+      <texture border="14">card.png</texture>
+    </control>
+    <control type="image">
+      <left>1315</left><top>147</top><width>330</width><height>330</height>
+      <texture border="10">qr_frame.png</texture>
+    </control>
+    <control type="image" id="5001">
+      <left>1330</left><top>162</top><width>300</width><height>300</height>
+      <aspectratio>keep</aspectratio>
+    </control>
+    <control type="textbox">
+      <left>1290</left><top>497</top><width>380</width><height>95</height>
+      <font>font12</font>
+      <textcolor>FFE2E8F0</textcolor>
+      <align>center</align>
+      <label>It's easier to type or speak on your phone. Scan the QR code with your phone's camera.</label>
+    </control>
+    <control type="label" id="5002">
+      <left>1280</left><top>603</top><width>400</width><height>36</height>
+      <font>font12</font>
+      <textcolor>FFFF9900</textcolor>
+      <align>center</align>
+      <label></label>
+    </control>
+  </controls>
+</window>

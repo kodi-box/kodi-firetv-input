@@ -48,10 +48,30 @@ def _invoke_handler(handler_cls, method: str, path: str, body: dict = None, clie
 
 class TestFireTVKodiAddon(unittest.TestCase):
     def test_xml_files_valid(self):
-        for rel in ("addon.xml", "resources/settings.xml"):
+        for rel in (
+            "addon.xml",
+            "resources/settings.xml",
+            "resources/skins/default/1080i/FireTVKeyboard.xml",
+        ):
             path = os.path.join(ADDON_DIR, rel)
             tree = ET.parse(path)
             self.assertIsNotNone(tree.getroot())
+
+    def test_builtin_keyboard_logic(self):
+        from resources.lib.keyboard_dialog import FireTVKeyboardDialog
+
+        dlg = FireTVKeyboardDialog(heading="Search", initial_text="", enable_suggestions=False)
+        dlg.onClick(3014)  # 'd'
+        dlg.onClick(3031)  # 'u'
+        dlg.onClick(3024)  # 'n'
+        dlg.onClick(3015)  # 'e'
+        self.assertEqual(dlg.text, "dune")
+        dlg.onClick(4003)  # Delete
+        self.assertEqual(dlg.text, "dun")
+        dlg._suggestions = ["dune part two", "dune 2021"]
+        dlg.onClick(2001)  # Pick first suggestion -> submits immediately
+        self.assertEqual(dlg.result_action, "submit")
+        self.assertEqual(dlg.result_text, "dune part two")
 
     def test_qr_matrix_and_png_generation(self):
         url = "http://192.168.1.50:8765/?t=0123456789ab"
