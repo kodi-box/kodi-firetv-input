@@ -7,13 +7,8 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.KeyEvent
-import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
-import android.widget.EditText
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -21,22 +16,14 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Translucent Fire TV native input overlay launched by Kodi's service.firetv.input addon.
+ * Minimal Fire TV native input host launched by Kodi's service.firetv.input addon.
  *
- * Uses a standard Android EditText so Fire TV automatically provides:
- *  - Fire TV native on-screen keyboard
- *  - Fire TV remote D-pad / Select / Back / media keys
- *  - Fire TV Voice Remote dictation (hold Alexa/Mic button)
- *  - Fire TV Mobile App keyboard prompt
- * Alongside a Fire TV-style QR code for instant phone typing/speaking.
+ * Uses an invisible EditText on an opaque dark backdrop so Fire TV's single native keyboard
+ * (with Alexa voice dictation and Fire TV's built-in QR phone typing) is the ONLY popup on screen.
  */
 class InputActivity : Activity() {
 
-    private lateinit var tvHeading: TextView
-    private lateinit var etInput: EditText
-    private lateinit var qrPanel: LinearLayout
-    private lateinit var ivQr: ImageView
-    private lateinit var tvQrUrl: TextView
+    private lateinit var etInput: BackAwareEditText
 
     private var serverPort: Int = 8765
     private var sessionToken: String = ""
@@ -49,11 +36,7 @@ class InputActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_input)
 
-        tvHeading = findViewById(R.id.tvHeading)
         etInput = findViewById(R.id.etInput)
-        qrPanel = findViewById(R.id.qrPanel)
-        ivQr = findViewById(R.id.ivQr)
-        tvQrUrl = findViewById(R.id.tvQrUrl)
 
         bindFromIntent(intent)
         setupListeners()
@@ -77,24 +60,11 @@ class InputActivity : Activity() {
             getString(R.string.default_heading)
         }
         val initialText = uri?.getQueryParameter("text").orEmpty()
-        val qrUrl = uri?.getQueryParameter("qr").orEmpty()
-        val showQr = (uri?.getQueryParameter("show_qr") ?: "0") == "1"
 
-        tvHeading.text = heading
+        // Put Kodi's heading in the EditText hint so Fire TV's native keyboard shows it directly
+        etInput.hint = heading
         etInput.setText(initialText)
         etInput.setSelection(initialText.length)
-
-        if (showQr && qrUrl.isNotBlank()) {
-            qrPanel.visibility = View.VISIBLE
-            tvQrUrl.text = qrUrl.substringBefore("?")
-            try {
-                ivQr.setImageBitmap(QrCodeGenerator.createBitmap(qrUrl, scale = 8, border = 2))
-            } catch (_: Exception) {
-                qrPanel.visibility = View.GONE
-            }
-        } else {
-            qrPanel.visibility = View.GONE
-        }
 
         // Focus EditText and immediately pop up Fire TV's native keyboard
         etInput.requestFocus()
@@ -105,7 +75,13 @@ class InputActivity : Activity() {
     }
 
     private fun setupListeners() {
+        etInput.onImeBack = { cancelAndClose() }
+
         etInput.setOnEditorActionListener { _, actionId, event ->
+            if (actionId == EditorInfo.IME_ACTION_PREVIOUS) {
+                cancelAndClose()
+                return@setOnEditorActionListener true
+            }
             val isSubmitAction = actionId == EditorInfo.IME_ACTION_SEARCH ||
                 actionId == EditorInfo.IME_ACTION_DONE ||
                 actionId == EditorInfo.IME_ACTION_GO ||
@@ -188,10 +164,6 @@ class InputActivity : Activity() {
         }
     }
 
-    /**
-     * Polls Kodi's local status endpoint so if the user submits via the QR code on their phone,
-     * this native Fire TV overlay automatically closes — matching Fire TV's native QR keyboard UX.
-     */
     private fun startSessionPolling() {
         pollExecutor.execute {
             while (!finished.get() && !isFinishing) {
