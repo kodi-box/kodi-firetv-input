@@ -27,6 +27,7 @@ class InputActivity : Activity() {
 
     private var serverPort: Int = 8765
     private var sessionToken: String = ""
+    private var imeRequested = false
     private val finished = AtomicBoolean(false)
     private val ioExecutor = Executors.newSingleThreadExecutor()
     private val pollExecutor = Executors.newSingleThreadExecutor()
@@ -48,7 +49,32 @@ class InputActivity : Activity() {
         if (newIntent != null) {
             setIntent(newIntent)
             finished.set(false)
+            imeRequested = false
             bindFromIntent(newIntent)
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && !imeRequested && !finished.get()) {
+            imeRequested = true
+            showFireTvKeyboard()
+        }
+    }
+
+    private fun showFireTvKeyboard() {
+        etInput.requestFocus()
+        etInput.post {
+            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+            val shown = imm?.showSoftInput(etInput, InputMethodManager.SHOW_FORCED) ?: false
+            if (!shown) {
+                etInput.postDelayed({
+                    if (!finished.get()) {
+                        etInput.requestFocus()
+                        imm?.showSoftInput(etInput, InputMethodManager.SHOW_FORCED)
+                    }
+                }, 180)
+            }
         }
     }
 
@@ -65,13 +91,7 @@ class InputActivity : Activity() {
         etInput.hint = heading
         etInput.setText(initialText)
         etInput.setSelection(initialText.length)
-
-        // Focus EditText and immediately pop up Fire TV's native keyboard
         etInput.requestFocus()
-        etInput.postDelayed({
-            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
-            imm?.showSoftInput(etInput, InputMethodManager.SHOW_IMPLICIT)
-        }, 120)
     }
 
     private fun setupListeners() {
@@ -86,27 +106,14 @@ class InputActivity : Activity() {
                 actionId == EditorInfo.IME_ACTION_DONE ||
                 actionId == EditorInfo.IME_ACTION_GO ||
                 actionId == EditorInfo.IME_ACTION_NEXT ||
-                (event != null && event.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_DOWN)
+                (event != null && event.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP)
             if (isSubmitAction) {
-                submitAndClose()
+                // Allow Fire TV's IME a brief moment to finish committing composing text before reading
+                etInput.postDelayed({ submitAndClose() }, 60)
                 true
             } else {
                 false
             }
-        }
-
-        etInput.setOnKeyListener { _, keyCode, event ->
-            if (event.action == KeyEvent.ACTION_DOWN) {
-                when (keyCode) {
-                    KeyEvent.KEYCODE_ENTER,
-                    KeyEvent.KEYCODE_NUMPAD_ENTER,
-                    KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> {
-                        submitAndClose()
-                        return@setOnKeyListener true
-                    }
-                }
-            }
-            false
         }
     }
 
@@ -123,26 +130,26 @@ class InputActivity : Activity() {
         if (!finished.compareAndSet(false, true)) return
         val text = etInput.text?.toString() ?: ""
         hideKeyboard()
-        postToKodi("/submit", JSONObject().apply {
+        postToKodiAndFinish("/submit", JSONObject().apply {
             put("token", sessionToken)
             put("text", text)
             put("done", true)
         })
-        finish()
-        overridePendingTransition(0, 0)
     }
 
     private fun cancelAndClose() {
         if (!finished.compareAndSet(false, true)) return
         hideKeyboard()
-        postToKodi("/cancel", JSONObject().apply {
+        postToKodiAndFinish("/cancel", JSONObject().apply {
             put("token", sessionToken)
         })
-        finish()
-        overridePendingTransition(0, 0)
     }
 
-    private fun postToKodi(path: String, body: JSONObject) {
+    /**
+     * Delivers the result to Kodi's local HTTP server BEFORE calling finish(),
+     * preventing Android from killing/suspending the POST before Kodi receives it.
+     */
+    private fun postToKodiAndFinish(path: String, body: JSONObject) {
         val port = serverPort
         ioExecutor.execute {
             try {
@@ -160,6 +167,11 @@ class InputActivity : Activity() {
                 conn.disconnect()
             } catch (_: Exception) {
                 // Kodi service may have closed already
+            } finally {
+                mainHandler.post {
+                    finish()
+                    overridePendingTransition(0, 0)
+                }
             }
         }
     }

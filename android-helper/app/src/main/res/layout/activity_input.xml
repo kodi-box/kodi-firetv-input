@@ -4,13 +4,16 @@
     android:layout_height="match_parent"
     android:background="#FF0D1117">
 
-    <!-- Invisible EditText: lets Fire TV's single native keyboard popup be the only UI on screen -->
+    <!-- Full-size EditText with transparent visuals so Fire TV's IME always attaches reliably,
+         while Fire TV's centered keyboard modal remains the only visible popup on screen. -->
     <com.kodi.firetvinput.BackAwareEditText
         android:id="@+id/etInput"
-        android:layout_width="1dp"
-        android:layout_height="1dp"
-        android:alpha="0"
-        android:background="@null"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@android:color/transparent"
+        android:textColor="@android:color/transparent"
+        android:textColorHint="@android:color/transparent"
+        android:cursorVisible="false"
         android:singleLine="true"
         android:inputType="text|textCapSentences"
         android:imeOptions="actionSearch"

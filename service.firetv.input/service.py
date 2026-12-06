@@ -94,8 +94,8 @@ class FireTVInputService:
                 text = payload.get("text", "")
                 done = bool(payload.get("done", True))
                 self.overlay.close()
-                # Wait briefly for Kodi to regain foreground focus if Android helper just finished
-                self._pending_submit = (text, done, time.time() + 0.15)
+                # Wait for Kodi to regain foreground focus after Android helper finishes (with retries)
+                self._pending_submit = (text, done, time.time() + 0.35, 4)
                 if done:
                     self._cooldown_until = time.time() + self.cooldown_seconds
 
@@ -113,12 +113,18 @@ class FireTVInputService:
     def _flush_pending_submit(self):
         if self._pending_submit is None:
             return
-        text, done, ready_at = self._pending_submit
+        text, done, ready_at, attempts_left = self._pending_submit
         if time.time() < ready_at:
+            return
+        if not kodi_bridge.is_keyboard_visible() and attempts_left > 1:
+            self._pending_submit = (text, done, time.time() + 0.25, attempts_left - 1)
             return
         self._pending_submit = None
         kodi_bridge.log(f"Injecting text into Kodi (len={len(text)}, done={done})")
-        kodi_bridge.send_text(text, done=done)
+        resp = kodi_bridge.send_text(text, done=done)
+        if resp.get("result") != "OK" and attempts_left > 1:
+            kodi_bridge.log(f"Input.SendText retry needed (resp={resp})", "warning")
+            self._pending_submit = (text, done, time.time() + 0.25, attempts_left - 1)
 
     def run(self):
         kodi_bridge.log("Service starting")
